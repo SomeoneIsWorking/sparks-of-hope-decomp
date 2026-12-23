@@ -20,6 +20,11 @@
 - deps: SH-00
 - evidence: docs/notes/films.md; one start in 120 of the port stopped in bink_mutex_try_lock with a null body, called by bink_file_thread.
 
+## SH-05: The collector threads' race
+- status: grounded
+- deps: SH-00
+- evidence: docs/notes/collectors.md; one start of the port stopped in load_object_gc_thread's first event_wait, while the thread that started it was in event_make_system_event.
+
 ## SH-03: Function boundaries
 - status: partial
 - evidence: 384,325 entries in `main`'s own unwind table (`tools/progress.py`).

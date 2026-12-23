@@ -3,6 +3,9 @@ timer_begin_frame = 0x0014245c; // type:func measures the frame and moves the ga
 timer_set_max_rate = 0x00142844; // type:func stores 1/s0 at timer+0x14, -1 when s0 <= 0
 timer_set_min_rate = 0x00142868; // type:func stores 1/s0 at timer+0x18, -1 when s0 <= 0
 timer_set_running = 0x0014288c; // type:func w1 = whether game time moves on
+event_wait = 0x001441f8; // type:func x0 = the event, w1 = milliseconds, 0x21 for no limit; makes the system's event at first use
+event_create = 0x0014c7fc; // type:func x0 = the event; empties it, then makes the system's event
+event_make_system_event = 0x0014c984; // type:func x0 = the event; +0xc says that this was done before
 jobs_worker_main = 0x0014d404; // type:func w0 = 1 for the long tasks, w1 = the worker's index
 jobs_take = 0x0014d790; // type:func the worker's own queue, then the other workers', then the shared one
 jobs_set_worker_counts = 0x0014db40; // type:func w0 = workers for short tasks, w1 = for long ones; 0, 0 at the end
@@ -11,6 +14,7 @@ jobs_long_worker_count = 0x0014e800; // type:func
 jobs_current_worker = 0x0014e80c; // type:func the index of the calling worker, -1 on any other thread
 jobs_submit = 0x0014f3ec; // type:func x0 = the pool, x1 = the jobs, x2 = how many, w3 = the worker
 jobs_submit_shared = 0x0014f600; // type:func the same, to the shared queue
+thread_start_function = 0x0014f8d0; // type:func x0 = the thread, x1 = its name and settings; runs at once
 jobs_short_count_argument = 0x00281af8; // type:label mov w0, #3 before the call of jobs_set_worker_counts
 application_run_frame = 0x002837f8; // type:func one turn of the main loop; returns whether to go on
 application_set_rate_limits = 0x002845b4; // type:func s0 = least, s1 = most pictures a second, below 0 for none; w1 = priority 0 or 1
@@ -19,6 +23,14 @@ graphics_worker_context_spare = 0x003cb810; // type:label a nop in graphics_thre
 graphics_worker_context_index = 0x003cb828; // type:label add x10, x9, w19, uxtw #3
 graphics_worker_context_offset = 0x003cb830; // type:label add x10, x10, #0x68
 swapchain_present = 0x003e6dec; // type:func x0 = the swapchain, x1 = the queue; picks the present interval
+load_object_gc_create = 0x033c110c; // type:func x0 = the collector; "LoadObjectGC Thread"
+load_object_gc_start = 0x033c11d8; // type:label starts the thread, then makes the event it waits for (+0xa0) and clears its end flag (+0xb8)
+load_object_gc_start_thread = 0x033c1220; // type:func
+load_object_gc_thread = 0x033c13dc; // type:func x0 = the collector
+runtime_data_pack_gc_create = 0x033f31a4; // type:func x0 = the collector; "RuntimeDataPackGC Thread"
+runtime_data_pack_gc_start = 0x033f3288; // type:label as load_object_gc_start, with the event at +0xc8 and the flag at +0xe0
+runtime_data_pack_gc_start_thread = 0x033f32d0; // type:func
+runtime_data_pack_gc_thread = 0x033f348c; // type:func x0 = the collector
 bink_open = 0x035321d0; // type:func opens a film, starts the player's threads with the first one
 bink_close = 0x035350d0; // type:func
 bink_sound_thread = 0x03535aa0; // type:func "Bink Snd"
