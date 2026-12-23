@@ -1,4 +1,6 @@
 has_option = 0x0002ba70; // type:func x0 = the command line's words, x1 = a name; returns whether it is there
+sdf_unpack_page = 0x00135190; // type:func x1 = the page (+4 packed bytes, +8 bytes), x2 = the request; its output is at +0x40
+sdf_unpack_page_done = 0x001352c4; // type:label x19 = the request, x20 = the page; marks the request as done (+4)
 timer_wait_present = 0x00142408; // type:func runs the callback at 0x7c4b110 once a frame
 timer_begin_frame = 0x0014245c; // type:func measures the frame and moves the game's time on; x0 = the timer
 timer_set_max_rate = 0x00142844; // type:func stores 1/s0 at timer+0x14, -1 when s0 <= 0
