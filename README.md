@@ -20,7 +20,8 @@ No game bytes are committed here. The tools take the unpacked `main` module of t
 
 | path | what |
 |---|---|
-| `symbols/main.csv` | the symbol map: address in `main`, kind, name, note |
+| `config/symbols/main.txt` | the symbol map: name, address in `main`, type, note (splat's `symbol_addrs` format) |
+| `config/images.toml` | the module's sections, for tools that make constants from the map |
 | `docs/notes/` | how the game works, per subsystem |
 | `docs/re-frontier.md` | the ordered RE evidence chain |
 | `docs/prior-art.md` | other work on this build |

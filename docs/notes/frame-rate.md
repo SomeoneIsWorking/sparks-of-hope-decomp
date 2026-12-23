@@ -1,6 +1,6 @@
 # Frame rate
 
-Addresses are in `main` (base 0); names are those of `symbols/main.csv`.
+Addresses are in `main` (base 0); names are those of `config/symbols/main.txt`.
 
 ## The limit
 

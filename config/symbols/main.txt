@@ -1,0 +1,13 @@
+timer_wait_present = 0x00142408; // type:func runs the callback at 0x7c4b110 once a frame
+timer_begin_frame = 0x0014245c; // type:func measures the frame and moves the game's time on; x0 = the timer
+timer_set_max_rate = 0x00142844; // type:func stores 1/s0 at timer+0x14, -1 when s0 <= 0
+timer_set_min_rate = 0x00142868; // type:func stores 1/s0 at timer+0x18, -1 when s0 <= 0
+timer_set_running = 0x0014288c; // type:func w1 = whether game time moves on
+application_run_frame = 0x002837f8; // type:func one turn of the main loop; returns whether to go on
+application_set_rate_limits = 0x002845b4; // type:func s0 = least, s1 = most pictures a second, below 0 for none; w1 = priority 0 or 1
+swapchain_present = 0x003e6dec; // type:func x0 = the swapchain, x1 = the queue; picks the present interval
+g_fps_option_least = 0x07386d28; // type:data float; -1 unless the command line has fpslimit or nofpslimit
+g_fps_option_most = 0x07386d2c; // type:data float; -1 unless the command line has fpslimit or nofpslimit
+g_timer = 0x07dd4998; // type:data pointer to the timer
+g_application = 0x07ef5310; // type:data pointer to the application
+g_no_fps_limit = 0x07ef5320; // type:data byte; set by nofpslimit
