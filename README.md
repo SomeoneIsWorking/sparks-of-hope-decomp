@@ -14,7 +14,7 @@ No game bytes are committed here. The tools take the unpacked `main` module of t
 
 | module | functions | in matched C | named | described by a note |
 |---|---|---|---|---|
-| `main` | 384,325 | 0 (0%) | 36 (0.0094%) | 25 (0.0065%) |
+| `main` | 384,325 | 0 (0%) | 37 (0.0096%) | 26 (0.0068%) |
 
 ## Layout
 
@@ -25,6 +25,7 @@ No game bytes are committed here. The tools take the unpacked `main` module of t
 | `docs/notes/` | how the game works, per subsystem |
 | `docs/re-frontier.md` | the ordered RE evidence chain |
 | `docs/prior-art.md` | other work on this build |
+| `tools/archive.py` | lists the files in the game's data archive, or writes some of them |
 | `tools/progress.py` | counts the Progress section |
 
 Licence: MIT. Built with AI assistance (Claude and other LLMs). Not affiliated with Nintendo or Ubisoft.
