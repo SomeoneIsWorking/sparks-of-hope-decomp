@@ -14,7 +14,7 @@ No game bytes are committed here. The tools take the unpacked `main` module of t
 
 | module | functions | in matched C | named | described by a note |
 |---|---|---|---|---|
-| `main` | 384,325 | 0 (0%) | 46 (0.0120%) | 26 (0.0068%) |
+| `main` | 384,325 | 0 (0%) | 50 (0.0130%) | 26 (0.0068%) |
 
 ## Layout
 

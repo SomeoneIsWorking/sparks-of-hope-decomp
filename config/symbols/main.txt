@@ -70,5 +70,11 @@ script_enum_impulse = 0x0004dcd0; // type:func the EnumMultiSelectImpulse node; 
 script_enum_impulse_wires = 0x0004de00; // type:label x19 = the pins, w22 = the pin of the chosen output; what it is wired to is read here
 script_impulse = 0x000f2d44; // type:func x1 = the run, w2 = the node, w3 = its input
 setting_identity_type_methods = 0x078846a8; // type:data the method table of the script type SettingComponentIdentity
+graphics_heaps_create = 0x00123b3c; // type:func x0 = the heaps, x1 = the graphics device; makes one for each entry of the two tables
+graphics_heaps_allocate = 0x00123e50; // type:func x0 = the heaps, x1 = bytes, x2 = alignment, w3 = 1, w4 = kind, x8 = where the result goes, zeros without room
+graphics_heap_table = 0x0730bff0; // type:data five entries of 0x20 bytes: kind, +8 most bytes; see docs/notes/picture-size.md
+graphics_heap_most_render_targets = 0x0730c078; // type:data 64 bits, 300 MB: the most bytes of kind 5
+texture_create = 0x003eae60; // type:func x1 = its description, x8 = where the texture goes, null without room
+texture_allocate = 0x003e544c; // type:func w0 = whether there was room; kind 5 for a render target, otherwise 2
 display_size_width = 0x002863c8; // type:label mov x8, #1920, the width of the pictures the engine makes
 display_size_height = 0x002863d4; // type:label movk x8, #1080, lsl #32, their height
