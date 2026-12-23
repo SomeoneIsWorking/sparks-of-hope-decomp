@@ -59,3 +59,16 @@ g_worker_graphics_contexts = 0x0870dac8; // type:data three pointers, one for ea
 g_bink_file_film = 0x089ed440; // type:data the film whose file is being read
 g_bink_films_mutex = 0x089ed450; // type:data guards g_bink_films
 g_bink_films = 0x089ed660; // type:data the first open film; the next one is at +0xb8
+string_assign = 0x00000714; // type:func x0 = the string (16 bytes, up to 15 letters inside), x1 = the letters
+localization_text = 0x006ec8c0; // type:func x0 = the module, x1 = the string to fill, x2 = the text's identifier (two halves), x3 = its arguments
+localization_text_found = 0x006ec998; // type:label x19 = the string, x1 = the letters (empty for an unknown identifier), x21 = the identifier, before string_assign
+script_copy_value = 0x0004b0d0; // type:func x0 = the output, x1 = the input
+script_enum_select = 0x0004d7b8; // type:func the EnumMultiSelect node; x0 = the node (+0x28 the enum's type), x1 = its pins (+0x20 output, +0x28 the choice, then an input for each)
+script_enum_select_pick = 0x0004d81c; // type:label x19 = the pins, x20 = the node, w8 = the pin of the chosen input
+script_enum_select_return = 0x0004d9ac; // type:label
+script_enum_impulse = 0x0004dcd0; // type:func the EnumMultiSelectImpulse node; x0, x1 as script_enum_select; outputs from pin 3 on
+script_enum_impulse_wires = 0x0004de00; // type:label x19 = the pins, w22 = the pin of the chosen output; what it is wired to is read here
+script_impulse = 0x000f2d44; // type:func x1 = the run, w2 = the node, w3 = its input
+setting_identity_type_methods = 0x078846a8; // type:data the method table of the script type SettingComponentIdentity
+display_size_width = 0x002863c8; // type:label mov x8, #1920, the width of the pictures the engine makes
+display_size_height = 0x002863d4; // type:label movk x8, #1080, lsl #32, their height
