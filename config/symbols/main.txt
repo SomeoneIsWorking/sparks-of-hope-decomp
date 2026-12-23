@@ -67,6 +67,7 @@ script_enum_select = 0x0004d7b8; // type:func the EnumMultiSelect node; x0 = the
 script_enum_select_pick = 0x0004d81c; // type:label x19 = the pins, x20 = the node, w8 = the pin of the chosen input
 script_enum_select_return = 0x0004d9ac; // type:label
 script_enum_impulse = 0x0004dcd0; // type:func the EnumMultiSelectImpulse node; x0, x1 as script_enum_select; outputs from pin 3 on
+script_enum_impulse_choice = 0x0004dd18; // type:label add w8, w0, #3; cmp w0, w21; x19 = the pins, x20 = the node, w0 = the place of the choice in its enum
 script_enum_impulse_wires = 0x0004de00; // type:label x19 = the pins, w22 = the pin of the chosen output; what it is wired to is read here
 script_impulse = 0x000f2d44; // type:func x1 = the run, w2 = the node, w3 = its input
 setting_identity_type_methods = 0x078846a8; // type:data the method table of the script type SettingComponentIdentity

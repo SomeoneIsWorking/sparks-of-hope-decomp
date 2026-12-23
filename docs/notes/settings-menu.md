@@ -33,12 +33,30 @@ Both scripts are compiled graphs (`BV2`, below): 3515 nodes in the menu's script
   `BoatSteering` and `Vehicle` are not wired: a card for them shows and stays at its first choice.
 - `UI:PauseMenuActionTracking` only counts for statistics.
 
-## Node numbers in memory
+The program reads the list of identities from the text of `settingmenu.fruit`, so a name added there is known everywhere. The compiled nodes
+have pins for the 32 of the game only and take the first, `None`, for a later one.
 
-The loaded script numbers its nodes differently from the file. Seen in memory: a press to the left goes to node 244 for the experience
-setting (file 369), to the right to 119 (file 657). The sound of a change is node 545 with input 22 (file 1533), followed by 649 and 791.
+The screen finds an item of `SettingMenuSettings` by its place in the list, not by its category.
+
+## Nodes in memory
+
+The loaded script numbers its nodes differently from the file, and not always alike: the same nodes had other numbers when the
+menu was opened from the pause menu. They have to be found by their wires:
+
+- The script is at `[[pins + 0x828] + 0x40] + 0x18`, with `pins` the second argument of a running node (`pins + 0x20` on are pointers to the
+  values of its pins, null for one that is not wired).
+- `+0xA0`: an entry of 0x28 bytes for each node; the halfword at 6 is one past its last step, and that step is the node itself.
+- `+0xB0`: 8 bytes for each step, first the place of its record from `[script + 0xD8]`.
+- A record: the node's object, at 0xA the count of pins, from 0xC a halfword for each: a place in the constants at `[script + 0xB8]`
+  (values of 0x20 bytes, their count a halfword 0x10 before them), above that count in variables, 0xFFFF for none.
+- A value: its kind in the lowest 12 bits at 0x1E; bit 4 at 0x1F says that it is a pointer to the real one. Of an output that carries an
+  impulse: pairs of halfwords (node, input), their count at 0x18; from seven on a pointer to them.
+
+A press to the left and one to the right have an `EnumMultiSelectImpulse` over `SettingComponentIdentity` each, the only two with output 4
+(experience) wired. It leads to an `ImpulseSelect`; for the left one its outputs 2 and 3 are wired (file 657), for the right one only 2
+(file 369). The sound of a change comes from an `ImpulseAny` of 26 pins behind them, one for each side (file 1533, 1151).
 A confirmed reset (label `RESET_CURRENT_CATEGORY_DATA`, file 202) goes through an `EnumMultiSelectImpulse` over `SettingMenuCategory`
-(file 305): output 4 is Controller and leads to node 146, output 8 is Interface and leads to 149.
+(file 305), the only one with outputs 3, 4, 5, 6, 8 and 9 wired: 4 is Controller, 8 is Interface.
 
 ## The sheet of buttons
 
