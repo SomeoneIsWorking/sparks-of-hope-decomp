@@ -1,6 +1,9 @@
 has_option = 0x0002ba70; // type:func x0 = the command line's words, x1 = a name; returns whether it is there
 sdf_unpack_page = 0x00135190; // type:func x1 = the page (+4 packed bytes, +8 bytes), x2 = the request; its output is at +0x40
-sdf_unpack_page_done = 0x001352c4; // type:label x19 = the request, x20 = the page; marks the request as done (+4)
+sdf_unpack = 0x0014c700; // type:func w0 = kind (0 copy, 1 zlib, 2 zstd), x1 = packed, w2 = its bytes, x3 = output, w4 = its bytes, x5 = where the count goes
+sdf_unpack_zstd_call = 0x0014c754; // type:label in sdf_unpack, before it ends in sdf_unpack_zstd; x19 = x5, w20 = w2
+sdf_unpack_return = 0x0014c744; // type:label restores x19, x20 and the frame of sdf_unpack
+sdf_unpack_zstd = 0x0014c230; // type:func x0 = packed, w1 = its bytes, x2 = output, w3 = its bytes, x4 = where the count goes
 timer_wait_present = 0x00142408; // type:func runs the callback at 0x7c4b110 once a frame
 timer_begin_frame = 0x0014245c; // type:func measures the frame and moves the game's time on; x0 = the timer
 timer_set_max_rate = 0x00142844; // type:func stores 1/s0 at timer+0x14, -1 when s0 <= 0
