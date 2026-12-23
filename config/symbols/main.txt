@@ -78,3 +78,12 @@ texture_create = 0x003eae60; // type:func x1 = its description, x8 = where the t
 texture_allocate = 0x003e544c; // type:func w0 = whether there was room; kind 5 for a render target, otherwise 2
 display_size_width = 0x002863c8; // type:label mov x8, #1920, the width of the pictures the engine makes
 display_size_height = 0x002863d4; // type:label movk x8, #1080, lsl #32, their height
+battle_place_groups = 0x02d99e40; // type:func places the objects a battle effect works on, see docs/notes/battle-groups.md
+battle_place_groups_choice = 0x02d9b600; // type:label three places found: as a group, otherwise one by one
+battle_place_groups_together = 0x02d9b60c; // type:label writes the places of three objects, never checks that there are three
+battle_place_groups_single = 0x02d9b798; // type:label puts three objects on the list of single ones, unchecked too
+battle_place_groups_first_kept = 0x02d9b844; // type:label the first is on the list, w8 = its index
+battle_place_groups_second = 0x02d9b850; // type:label
+battle_place_groups_second_kept = 0x02d9b8fc; // type:label the second is on the list, w8 = its index
+battle_place_groups_third = 0x02d9b908; // type:label
+battle_place_groups_last_kept = 0x02d9b9b4; // type:label counts the entry at index w8 and ends the group
