@@ -17,7 +17,8 @@ An entry has an identity, a title, and by its kind a number of choices with a te
 `LanguageAndText` is a category with an identity (`MenuLanguage`) but no entries in the list. The game has its own five volumes (music,
 ambience, effects, voices, interface) and speaker setup.
 
-In the list every text must have all its fields. An empty `contextComment` is fine, a missing one makes the game drop the whole list.
+In the list every text must have all its fields. An empty `contextComment` is fine, a missing one makes the game drop the whole list, and
+so does a line without its carriage return.
 
 ## How a card gets its value
 
@@ -36,11 +37,18 @@ Both scripts are compiled graphs (`BV2`, below): 3515 nodes in the menu's script
 
 The loaded script numbers its nodes differently from the file. Seen in memory: a press to the left goes to node 244 for the experience
 setting (file 369), to the right to 119 (file 657). The sound of a change is node 545 with input 22 (file 1533), followed by 649 and 791.
+A confirmed reset (label `RESET_CURRENT_CATEGORY_DATA`, file 202) goes through an `EnumMultiSelectImpulse` over `SettingMenuCategory`
+(file 305): output 4 is Controller and leads to node 146, output 8 is Interface and leads to 149.
 
 ## The sheet of buttons
 
 1024x1024, eight by eight cells of 128, ASTC 5x5, eight levels, block-linear. The names and places are in the sprite sheet file.
 White cells are used, pink ones are leftovers of the game's makers.
+
+## The icons of the sections
+
+`moria/baked/mixed/ui/menu/ui_menu_settings_icons_ss.dds`: 512x512, ASTC 5x5, cells of 100, five across. Controller is the third cell
+(200, 0), its coloured picture the fourth. A Pro Controller (200, 200) is there too.
 
 ## The BV2 files
 
