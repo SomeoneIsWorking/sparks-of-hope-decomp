@@ -24,6 +24,10 @@ element for each part of the game; `StoryGameFlow` says in `WorldCrossingTracker
 - `startupWorldData.LayeredBattleCreationParams`: a battle as it was put together from a configuration: parts of the ground and cover,
   level range, enemies and heroes with the places where they appear, waves, objective, reward.
 
+Any character of `charactersettings` can stand on a battle's places, the giant ones too. A save with twelve enemies on four places crashed at
+0x25cb970: the look-up of a character's place found nothing and its result is used unchecked. A place is probably free for one character
+only; that was not read out of the code.
+
 ## Switches
 
 The program still looks for options on its command line (`has_option`, 0x2ba70), among them `skipprologue`, `enable_skip_main_menu` and
