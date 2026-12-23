@@ -12,8 +12,8 @@
 ## SH-02: The clock follows real time
 - status: partial
 - deps: SH-00
-- evidence: `timer_begin_frame`; the game time read from the running game keeps up with the wall at both rates.
-- gap: measured only on a loaded PC so far; whether every system steps by it (the constants of 1/30 s).
+- evidence: `timer_begin_frame`; in the running game, on Beacon Beach, game time over real time is 0.998 to 1.006 over 6 s at both rates.
+- gap: whether every system steps by it (the constants of 1/30 s).
 
 ## SH-03: Function boundaries
 - status: partial

@@ -3,13 +3,12 @@
 Reverse engineering of **Mario + Rabbids Sparks of Hope** (Nintendo Switch, update 1.6.2225577): a symbol map, notes on how
 the game works, and the tools that produced them. No matched C yet.
 
-[sparks-of-hope-revamped](https://github.com/SomeoneIsWorking/sparks-of-hope-revamped), a PC port, uses this repository as a
-submodule.
+A PC port in the making, not public yet, uses this repository as a submodule.
 
 ## Bring your own game
 
 No game bytes are committed here. The tools take the unpacked `main` module of the player's own copy, identified in
-[docs/prior-art.md](docs/prior-art.md); the port's `tools/survey_modules.py` unpacks it.
+[docs/prior-art.md](docs/prior-art.md); its segments are laid out from address 0, as the console loads them.
 
 ## Progress
 
