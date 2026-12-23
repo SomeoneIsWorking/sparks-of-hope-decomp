@@ -19,6 +19,18 @@ graphics_worker_context_spare = 0x003cb810; // type:label a nop in graphics_thre
 graphics_worker_context_index = 0x003cb828; // type:label add x10, x9, w19, uxtw #3
 graphics_worker_context_offset = 0x003cb830; // type:label add x10, x10, #0x68
 swapchain_present = 0x003e6dec; // type:func x0 = the swapchain, x1 = the queue; picks the present interval
+bink_open = 0x035321d0; // type:func opens a film, starts the player's threads with the first one
+bink_close = 0x035350d0; // type:func
+bink_sound_thread = 0x03535aa0; // type:func "Bink Snd"
+bink_file_thread = 0x03535d10; // type:func "Bink IO"
+bink_mutex_create = 0x03553d30; // type:func x0 = the mutex, w1 = its rank
+bink_mutex_destroy = 0x03553d80; // type:func
+bink_mutex_unlock = 0x03553db0; // type:func
+bink_mutex_try_lock = 0x03553e10; // type:func x0 = the mutex, w1 = milliseconds; returns whether it is held
+bink_mutex_try_lock_load = 0x03553e20; // type:label ldr x19, [x0, #0x78]; mov w20, w1
+bink_mutex_try_lock_thread = 0x03553e28; // type:label the call that asks for the calling thread
+bink_mutex_try_lock_busy = 0x03553e9c; // type:label returns 0
+bink_mutex_lock = 0x03554020; // type:func
 g_fps_option_least = 0x07386d28; // type:data float; -1 unless the command line has fpslimit or nofpslimit
 g_fps_option_most = 0x07386d2c; // type:data float; -1 unless the command line has fpslimit or nofpslimit
 g_timer = 0x07dd4998; // type:data pointer to the timer
@@ -26,3 +38,6 @@ g_job_pools = 0x07dd5280; // type:data two pools of 0x140 bytes: short tasks, lo
 g_application = 0x07ef5310; // type:data pointer to the application
 g_no_fps_limit = 0x07ef5320; // type:data byte; set by nofpslimit
 g_worker_graphics_contexts = 0x0870dac8; // type:data three pointers, one for each short-task worker
+g_bink_file_film = 0x089ed440; // type:data the film whose file is being read
+g_bink_films_mutex = 0x089ed450; // type:data guards g_bink_films
+g_bink_films = 0x089ed660; // type:data the first open film; the next one is at +0xb8

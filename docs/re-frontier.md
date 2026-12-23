@@ -15,6 +15,11 @@
 - evidence: `timer_begin_frame`; in the running game, on Beacon Beach, game time over real time is 0.998 to 1.006 over 6 s at both rates.
 - gap: whether every system steps by it (the constants of 1/30 s).
 
+## SH-04: The film player's race
+- status: grounded
+- deps: SH-00
+- evidence: docs/notes/films.md; one start in 120 of the port stopped in bink_mutex_try_lock with a null body, called by bink_file_thread.
+
 ## SH-03: Function boundaries
 - status: partial
 - evidence: 384,325 entries in `main`'s own unwind table (`tools/progress.py`).
