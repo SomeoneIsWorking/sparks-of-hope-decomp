@@ -1,0 +1,9 @@
+[project]
+name = "sparks-of-hope-decomp"
+version = "0.1.0"
+description = "Mario + Rabbids Sparks of Hope 1.6.2225577: symbol map, RE notes and tools"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

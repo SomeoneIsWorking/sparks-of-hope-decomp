@@ -1,0 +1,20 @@
+# Sparks of Hope RE frontier
+
+## SH-00: Identify the build
+- status: grounded
+- evidence: build id `5b76a43b231e0640521ac66203f7c178` in the header of `main` (docs/prior-art.md).
+
+## SH-01: What limits the frame rate
+- status: grounded
+- deps: SH-00
+- evidence: docs/notes/frame-rate.md; in the running game 60 in `g_fps_option_most` gives 60 pictures a second on the title screen and 30 gives 30.
+
+## SH-02: The clock follows real time
+- status: partial
+- deps: SH-00
+- evidence: `timer_begin_frame`; the game time read from the running game keeps up with the wall at both rates.
+- gap: measured only on a loaded PC so far; whether every system steps by it (the constants of 1/30 s).
+
+## SH-03: Function boundaries
+- status: partial
+- evidence: 384,325 entries in `main`'s own unwind table (`tools/progress.py`).
