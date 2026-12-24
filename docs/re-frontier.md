@@ -28,3 +28,8 @@
 ## SH-03: Function boundaries
 - status: partial
 - evidence: 384,325 entries in `main`'s own unwind table (`tools/progress.py`).
+
+## SH-06: How the engine's threads share the cores
+- status: grounded
+- deps: SH-00
+- evidence: docs/notes/threads.md; the priorities and cores are those of the running game's threads.

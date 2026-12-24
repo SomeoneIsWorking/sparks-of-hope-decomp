@@ -71,6 +71,13 @@ script_enum_impulse_choice = 0x0004dd18; // type:label add w8, w0, #3; cmp w0, w
 script_enum_impulse_wires = 0x0004de00; // type:label x19 = the pins, w22 = the pin of the chosen output; what it is wired to is read here
 script_impulse = 0x000f2d44; // type:func x1 = the run, w2 = the node, w3 = its input
 setting_identity_type_methods = 0x078846a8; // type:data the method table of the script type SettingComponentIdentity
+semaphore_wait = 0x00150794; // type:func x0 = the semaphore, w1 = milliseconds, 0 for one try; returns whether it was taken
+thread_sleep = 0x001423f0; // type:func w0 = milliseconds, 0 lets others run
+thread_set_class = 0x00153250; // type:func w0 = the calling thread's class, which gives its priority
+main_thread_class_argument = 0x002811bc; // type:label mov w0, #2 before the call of thread_set_class for the main thread
+drawing_thread_main = 0x003ee594; // type:func x0 = its start data, x1 = the queue; takes lists from the main thread and submits them
+drawing_thread_sleep = 0x003ee6c4; // type:label mov w0, #1 and the call of thread_sleep, when there was no list
+drawing_thread_wait_argument = 0x003ee6fc; // type:label mov w1, wzr before the call of semaphore_wait
 graphics_heaps_create = 0x00123b3c; // type:func x0 = the heaps, x1 = the graphics device; makes one for each entry of the two tables
 graphics_heaps_allocate = 0x00123e50; // type:func x0 = the heaps, x1 = bytes, x2 = alignment, w3 = 1, w4 = kind, x8 = where the result goes, zeros without room
 graphics_heap_table = 0x0730bff0; // type:data five entries of 0x20 bytes: kind, +8 most bytes; see docs/notes/picture-size.md
