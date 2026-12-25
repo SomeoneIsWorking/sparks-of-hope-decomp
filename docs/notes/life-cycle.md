@@ -15,3 +15,5 @@ last two for its current stage in one place (`life_cycle_stage_ran`), in this or
 Within the main menu, `MainMenuUpdateState` is the one that takes input. Its data is at `+8`; it ends when the byte at `+0x39` of that is set.
 `MainMenuGameState` then reads a slot from `+0x3c` of the same data if the byte at `+0x40` is set. The program sends an `ExitMainMenuRequest`
 for it; what writes those bytes is not found yet.
+
+Tried in the running game: with the slot at `+0x3c` and both bytes set from outside, the title screen goes straight into the saved file.
