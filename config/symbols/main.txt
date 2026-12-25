@@ -95,3 +95,11 @@ battle_place_groups_second = 0x02d9b850; // type:label
 battle_place_groups_second_kept = 0x02d9b8fc; // type:label the second is on the list, w8 = its index
 battle_place_groups_third = 0x02d9b908; // type:label
 battle_place_groups_last_kept = 0x02d9b9b4; // type:label counts the entry at index w8 and ends the group
+life_cycle_stage_ran = 0x0333961c; // type:label after the current stage chose the next one; x19 = the machine, whose stage is at +0x10
+main_menu_stage_ran = 0x0333c7d0; // type:label the same in the machine inside the main menu's stage
+stage_boot = 0x07a2dfd0; // type:data methods of BootGameState: destroy, destroy and free, run, choose the next
+stage_leaving = 0x07a2e000; // type:data methods of DestroyGameState
+stage_playing = 0x07a2e090; // type:data methods of InGameState
+stage_main_menu = 0x07a2e0c0; // type:data methods of MainMenuGameState
+stage_preparing = 0x07a2e0f0; // type:data methods of PrepareGameState
+menu_stage_update = 0x07a2e668; // type:data methods of MainMenuUpdateState, during which the title and the menu take input

@@ -30,5 +30,5 @@ only; that was not read out of the code.
 
 ## Switches
 
-The program still looks for options on its command line (`has_option`, 0x2ba70), among them `skipprologue`, `enable_skip_main_menu` and
-`enable_all_progressions_unlocked`. What they do has not been tried.
+The program still looks for options on its command line, among them `skipprologue`, `enable_skip_main_menu` and
+`enable_all_progressions_unlocked`: command-line.md.
