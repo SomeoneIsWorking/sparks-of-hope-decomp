@@ -71,6 +71,17 @@ White cells are used, pink ones are leftovers of the game's makers.
 `moria/baked/mixed/ui/menu/ui_menu_settings_icons_ss.dds`: 512x512, ASTC 5x5, cells of 100, five across. Controller is the third cell
 (200, 0), its coloured picture the fourth. A Pro Controller (200, 200) is there too.
 
+`myIcon` of an `InputBox` names one by a number that the engine makes from the sprite's name while it loads
+`moria/ui/spritesheets/ui_menu_settings_icons_ss.spritesheet`. In memory the number stands before the four corners of the picture, in the sheet's
+order:
+
+| Name | Number | Name | Number |
+|---|---|---|---|
+| `Gameplay` | -1724307364 | `Interface` | -1025525956 |
+| `Controller` | 1740332590 | `Online` | 886565089 |
+| `Camera` | 214186245 | `Controller_ProController` | 813784644 |
+| `Sound` | -1160828180 | `Eshop` | -555909736 |
+
 ## The BV2 files
 
 `ff 'BV2'`, then numbers. A number's lowest two bits give its size: 0 one byte, 1 two, 2 four, 3 five (the value is then the last
