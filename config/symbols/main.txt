@@ -96,6 +96,15 @@ display_set_second = 0x003f0fb4; // type:func x0 = the display, x1 = a size; mak
 display_use_second = 0x003f0f58; // type:func x0 = the display, w1 = whether the second size counts from the next picture on
 performance_mode_ran = 0x03366380; // type:func once a picture; asks for the console's mode at its tenth call
 performance_mode_size = 0x0336643c; // type:label and w1, w19, #1, before display_use_second
+drawing_queue = 0x003c93a8; // type:func x0 = a function object, w1 = flags, x8 = where the task goes; runs after the drawing queued before it
+drawing_wait = 0x003cb948; // type:func x0 = a task of drawing_queue, x1 = the wait's name
+object_release = 0x000b63c4; // type:func x0 = a counted object
+g_plain_function = 0x07c46da8; // type:data pointer to the operations of function objects that hold a plain pointer
+window_take_picture = 0x003e6f7c; // type:func x0 = the display; makes the window anew for another size and takes its next picture
+draw_commands_open = 0x003089e4; // type:func begins a stretch of draw commands
+draw_commands_pending = 0x00308ff0; // type:func whether the picture of the turn before is still to be shown
+draw_commands_send = 0x00309780; // type:func w0 = 1, w1 = whether to wait; queues the commands for the drawing
+draw_commands_close = 0x00308a24; // type:func ends the stretch
 battle_place_groups = 0x02d99e40; // type:func places the objects a battle effect works on, see docs/notes/battle-groups.md
 battle_place_groups_choice = 0x02d9b600; // type:label three places found: as a group, otherwise one by one
 battle_place_groups_together = 0x02d9b60c; // type:label writes the places of three objects, never checks that there are three

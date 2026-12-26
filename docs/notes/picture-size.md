@@ -23,12 +23,18 @@ The display has a second size for the console in the hand, set at `display_secon
 `performance_mode_ran` (0x3366380) runs once a turn of the main loop, on the main thread. At its tenth call it asks whether the console is
 docked and hands the answer to 0x3366420, which calls `display_use_second`; `performance_mode_size` is the argument.
 
-A worker draws and shows the picture. After `swapchain_present`, 0x3e6f7c compares +0x278 with +0x279, makes the window anew when they
-differ, and takes the next picture from it. The main thread's turn and the worker's drawing overlap, so a size changed in
-`performance_mode_ran` can meet a picture that was prepared in the old size.
+A worker draws and shows the picture. After `swapchain_present`, `window_take_picture` (0x3e6f7c) compares +0x278 with +0x279, makes the
+window anew when they differ, and takes the next picture from it.
 
-The main loop waits for a task with 0x3cb948 (x0 = the task, x1 = the wait's name); `WaitForDrawCallbacks` at 0x308e90 is one such wait.
-0x3c93a8 queues a function for the drawing (x0 = the function, w1 = flags, x8 = where the task goes).
+`drawing_queue` (0x3c93a8) queues a function for that worker, which runs them one by one in their order; `drawing_wait` (0x3cb948) waits for
+one. The main thread uses the two together where it needs something of the drawing, as in `OnColorPicked` (0x2e3a94).
+
+**The showing comes a turn late.** At the end of a turn the main loop only notes that the picture is to be shown (0x308f90). The next turn sends that note
+in its middle (0x283cd8): `draw_commands_open`, `draw_commands_pending`, `draw_commands_send`, `draw_commands_close`. At the start of a turn the picture of
+the turn before is therefore drawn but not shown.
+
+`performance_mode_ran` runs in the middle of a turn, so when the console is docked or undocked two pictures drawn in the old size are shown in the
+new window.
 
 ## Graphics memory
 
