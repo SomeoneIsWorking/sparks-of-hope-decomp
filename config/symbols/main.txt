@@ -73,6 +73,7 @@ script_delay_wait = 0x006c5b44; // type:label the Script:Delay node starts to wa
 script_impulse = 0x000f2d44; // type:func x1 = the run, w2 = the node, w3 = its input
 script_runner_wake = 0x006c36b8; // type:label x19 = the runner, x22 = the clock; its queue of waits is locked and about to be looked through
 setting_identity_type_methods = 0x078846a8; // type:data the method table of the script type SettingComponentIdentity
+pause_menu_kind_type_methods = 0x0789f910; // type:data the method table of the script type PauseMenuItemType
 semaphore_wait = 0x00150794; // type:func x0 = the semaphore, w1 = milliseconds, 0 for one try; returns whether it was taken
 thread_sleep = 0x001423f0; // type:func w0 = milliseconds, 0 lets others run
 thread_set_class = 0x00153250; // type:func w0 = the calling thread's class, which gives its priority

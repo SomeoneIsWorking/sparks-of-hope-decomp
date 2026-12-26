@@ -41,6 +41,20 @@ have pins for the 32 of the game only and take the first, `None`, for a later on
 
 The screen finds an item of `SettingMenuSettings` by its place in the list, not by its category.
 
+## The pause menu
+
+`PauseMenuSettings` in `menusettings_default.mmenusettings` has a list of rows for each situation (`PauseMenuMode`): eight in the game, seven in the third
+add-on. A row (`PauseMenuItem`) has a name and a type; without one it is Resume. The game and each add-on have a file of their own, so four are read.
+The types are the enum `PauseMenuItemType` in `moria/assets/ui/_fruits/pausesettings.fruit`.
+
+- `ui_graph_menu_pausemenusummary.muigraph` draws the rows, however many the list has.
+- `ui_avs_menu_optionsmenu.mavscript`: a press looks the type up in a list of those with a question (2550) and opens it, or goes on at once for a type that
+  is not there. The answer reaches `EnumMultiSelectImpulse` 2434 over the type, whose outputs do what the row says.
+- The question's words are chosen by the type.
+- `FleeToPlanet` is in all of these and has the question `42DF987D62136E77` `00014A6628F255A6`, but no list uses it: the row for fleeing a battle
+  is a `QuitToPlanet` with another name.
+- `ui_cp_avs_menu_pause_modifypausemenuitems` only takes Photo Mode and Ubisoft Connect out of the list.
+
 ## Nodes in memory
 
 The loaded script numbers its nodes differently from the file, and not always alike: the same nodes had other numbers when the
@@ -84,7 +98,7 @@ order:
 
 ## The BV2 files
 
-`ff 'BV2'`, then numbers. A number's lowest two bits give its size: 0 one byte, 1 two, 2 four, 3 five (the value is then the last
+`tools/script.py` lists the nodes of one. `ff 'BV2'`, then numbers. A number's lowest two bits give its size: 0 one byte, 1 two, 2 four, 3 five (the value is then the last
 four bytes); the rest is the value.
 
 1. Six numbers: version, count of strings, count of containers, then three sizes.
@@ -94,7 +108,7 @@ four bytes); the rest is the value.
 | kind | content |
 |---|---|
 | `00` | count of items, count of pairs, the items, the keys, the values |
-| `08` | nothing |
+| `08` | one number |
 | `28`, `30`, `58`, `60` | four numbers |
 | `38`, `48`, `50` | two numbers |
 
