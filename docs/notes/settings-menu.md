@@ -29,6 +29,9 @@ Both scripts are compiled graphs (`BV2`, below): 3515 nodes in the menu's script
 - A press to either side reaches the menu script's labels `VALUE_DECREMENT` and `VALUE_INCREMENT`. Each leads to one
   `native:EnumMultiSelectImpulse` (nodes 232 and 260), whose output for an identity reads the value, checks the range and writes it
   with `GameElement:SetAVData` or sends it with `LogicController:TriggerInput`. Then the sound of a change is played (node 1533).
+- A confirm press on a card reaches another `EnumMultiSelectImpulse` over the identities, with only outputs 6 and 28 (`InsertCode`) wired.
+- The picture of an `InputBox` and its prompt ("Nintendo eShop", text `42DF987D6253ED28` `0004D3E4DD548136`) are chosen by identity too; without a
+  wired input the picture is black. Its description is looked up for every picture, unlike the words of a `Selector`.
 - `SpeakerSetup` and `MenuLanguage` are wired but not in the list: a card for them works. `ColorBlind`, `SubtitleBackground`,
   `BoatSteering` and `Vehicle` are not wired: a card for them shows and stays at its first choice.
 - `UI:PauseMenuActionTracking` only counts for statistics.
