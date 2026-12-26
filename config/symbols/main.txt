@@ -88,6 +88,14 @@ texture_create = 0x003eae60; // type:func x1 = its description, x8 = where the t
 texture_allocate = 0x003e544c; // type:func w0 = whether there was room; kind 5 for a render target, otherwise 2
 display_size_width = 0x002863c8; // type:label mov x8, #1920, the width of the pictures the engine makes
 display_size_height = 0x002863d4; // type:label movk x8, #1080, lsl #32, their height
+display_second_width = 0x0028639c; // type:label mov x21, #1280, the width of the display's second size, for the console in the hand
+display_second_height = 0x002863a8; // type:label movk x21, #720, lsl #32, its height
+display_second_made = 0x00286400; // type:label mov x1, x21; bl display_set_second: the display is new
+display_current = 0x003c9150; // type:func returns the display
+display_set_second = 0x003f0fb4; // type:func x0 = the display, x1 = a size; makes pictures of it in the memory of the first two
+display_use_second = 0x003f0f58; // type:func x0 = the display, w1 = whether the second size counts from the next picture on
+performance_mode_ran = 0x03366380; // type:func once a picture; asks for the console's mode at its tenth call
+performance_mode_size = 0x0336643c; // type:label and w1, w19, #1, before display_use_second
 battle_place_groups = 0x02d99e40; // type:func places the objects a battle effect works on, see docs/notes/battle-groups.md
 battle_place_groups_choice = 0x02d9b600; // type:label three places found: as a group, otherwise one by one
 battle_place_groups_together = 0x02d9b60c; // type:label writes the places of three objects, never checks that there are three
