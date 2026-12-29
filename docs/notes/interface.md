@@ -25,7 +25,20 @@ A widget has 0x88 bytes. In brackets the pins of the node.
 | +0x10, +0x18 | its own point that hangs there, 0 to 1 (6) |
 | +0x20, +0x28 | its size as a part of the parent's (4) |
 | +0x24, +0x2C | its size (3), added to that |
+| +0x30, +0x34 | its least size |
+| +0x38, +0x3C | its largest size, 4096 without one |
+| +0x40, +0x41 | whether it is as wide, as high, as what it contains |
 | +0x42 | whether it cuts what is outside of it (12) |
 | +0x48, +0x4C | its scale (7) |
 | +0x50 | its order (11) |
+| +0x78 | the layout of what is below it, such as a row (`Moria::Services::UILayout::Stack`); 0 for the usual one |
 | +0x80 | how many widgets are below it, at all depths |
+
+## Sizes that follow the content
+
+`ui_canvas_content` measures what a widget contains in pixels of the picture, and the widget is then scaled like all others. So where something above it is scaled,
+the scale counts twice: in a picture of 3840x2160 the widget is twice as large as it should be, and what hangs on its middle or far edge is
+moved. The least and the largest size are divided by the scale instead, so they count in pixels of the picture. At 1920x1080 the graphs' own scale is 1 and neither shows.
+Examples: the ribbon with the game's name in the main menu, "Here we go" before a battle.
+
+A row measures and places its content without any scale and is right at every size.
