@@ -97,6 +97,10 @@ display_set_second = 0x003f0fb4; // type:func x0 = the display, x1 = a size; mak
 display_use_second = 0x003f0f58; // type:func x0 = the display, w1 = whether the second size counts from the next picture on
 performance_mode_ran = 0x03366380; // type:func once a picture; asks for the console's mode at its tenth call
 performance_mode_size = 0x0336643c; // type:label and w1, w19, #1, before display_use_second
+scene_scale_set = 0x00aee828; // type:func s0 = the part of the picture's width and height a scene is drawn at
+g_scene_scaled_place = 0x07c68000; // type:data address of the byte that says the part is not the whole
+g_scene_scale_place = 0x07c68070; // type:data address of the part, a float
+g_scene_scale_changed_place = 0x07c68080; // type:data address of the byte that has the render targets made anew
 drawing_queue = 0x003c93a8; // type:func x0 = a function object, w1 = flags, x8 = where the task goes; runs after the drawing queued before it
 drawing_wait = 0x003cb948; // type:func x0 = a task of drawing_queue, x1 = the wait's name
 object_release = 0x000b63c4; // type:func x0 = a counted object
