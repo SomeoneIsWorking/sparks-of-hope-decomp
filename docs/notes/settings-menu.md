@@ -108,9 +108,10 @@ four bytes); the rest is the value.
 | kind | content |
 |---|---|
 | `00` | count of items, count of pairs, the items, the keys, the values |
-| `08` | one number |
+| `08`, `18`, `20` | one number |
+| `48`, `50` | two numbers |
+| `38` | three numbers |
 | `28`, `30`, `58`, `60` | four numbers |
-| `38`, `48`, `50` | two numbers |
 
 A value's lowest two bits: 3 a container (its number plus three; 0, 1 and 2 are none, true and false), 2 a string (number times eight),
 otherwise a number. The last container is the root.

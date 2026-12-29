@@ -123,3 +123,6 @@ stage_playing = 0x07a2e090; // type:data methods of InGameState
 stage_main_menu = 0x07a2e0c0; // type:data methods of MainMenuGameState
 stage_preparing = 0x07a2e0f0; // type:data methods of PrepareGameState
 menu_stage_update = 0x07a2e668; // type:data methods of MainMenuUpdateState, during which the title and the menu take input
+ui_layout_widget_run = 0x02c49c70; // type:func x0 = the node, x1 = its pins; see docs/notes/interface.md
+ui_root_run = 0x02c4a4c4; // type:func x0 = the node, x1 = its pins; makes the widgets, lays them out and draws them
+ui_root_lay_out = 0x02c4a720; // type:label mov x0, x23; mov x1, x21, before the call that lays the widgets out: x21 = the widgets, x2 = the view's size
