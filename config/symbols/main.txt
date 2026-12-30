@@ -101,6 +101,8 @@ scene_scale_set = 0x00aee828; // type:func s0 = the part of the picture's width 
 g_scene_scaled_place = 0x07c68000; // type:data address of the byte that says the part is not the whole
 g_scene_scale_place = 0x07c68070; // type:data address of the part, a float
 g_scene_scale_changed_place = 0x07c68080; // type:data address of the byte that has the render targets made anew
+language_select = 0x006e7208; // type:func the node that chooses a language, w2 = 0 texts, 1 subtitles, 2 voices
+g_language_module_place = 0x07c627e8; // type:data address of the pointer to the module for languages
 drawing_queue = 0x003c93a8; // type:func x0 = a function object, w1 = flags, x8 = where the task goes; runs after the drawing queued before it
 drawing_wait = 0x003cb948; // type:func x0 = a task of drawing_queue, x1 = the wait's name
 object_release = 0x000b63c4; // type:func x0 = a counted object
