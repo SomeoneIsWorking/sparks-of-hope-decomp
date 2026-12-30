@@ -135,3 +135,9 @@ ui_root_lay_out = 0x02c4a720; // type:label mov x0, x23; mov x1, x21, before the
 ui_canvas_content = 0x02c894e0; // type:func x0 = the layout, x1 = a widget, x2 = the area of its parent; s0, s1 = the size of what the widget contains, see docs/notes/interface.md
 ui_content_measured = 0x02c895b8; // type:label fmov s0, w20; fmov s1, w21, the end of ui_canvas_content: x19 = the widget
 new_content_banners_count = 0x02a62b3c; // type:label ldr w8, [x8, #0x60], how many cards about unlocked add-ons the title gets; see docs/notes/scripts.md
+ui_system_create = 0x02c33ccc; // type:func x0 = the UI system, x1 = what it is made from; loads the graphs
+ui_system_load = 0x02c33d08; // type:label mov w0, #0xb8 and the start of loading; see docs/notes/interface.md
+ui_system_register = 0x02c33d74; // type:label the call of ui_root_register
+ui_root_register = 0x02c33de4; // type:func no arguments; registers the node type "UI:Root"
+node_type_create_node = 0x000ffdb0; // type:func x0 = the type's name, x1 = the node's data, x2 = 0; returns the node, null for a name nobody registered
+node_type_register = 0x001009a0; // type:func x0 = the type

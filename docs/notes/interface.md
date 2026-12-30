@@ -42,3 +42,8 @@ moved. The least and the largest size are divided by the scale instead, so they 
 Examples: the ribbon with the game's name in the main menu, "Here we go" before a battle.
 
 A row measures and places its content without any scale and is right at every size.
+
+## Loading the graphs
+
+`ui_system_create` (0x2c33ccc) makes the UI system early in the start. It hands the graphs to the long-task workers and only then calls `ui_root_register`, which registers the node type `UI:Root`.
+A worker that comes to a graph's root before that gets null from `node_type_create_node` and reads address 0 at 0xe7878. On the console the register call is a few dozen instructions away.
