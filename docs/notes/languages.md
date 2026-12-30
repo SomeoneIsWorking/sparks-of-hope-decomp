@@ -13,6 +13,7 @@ The module (`g_language_module_place` holds the address of the pointer to it) ke
 | `0x40`, `0x48` | the languages and how many: 0x58 bytes each, the number at `0x08`, whether each kind has it from `0x24` |
 | `0x60`, `0x68` | the console's names for them, such as `en-US`, and how many: 0x18 bytes each, the number, then the text at `0x08` |
 
-- At the start the function before `0x6e5128` looks up the console's name in that list and fills `0x30`.
+- At the start the function before `0x6e5128` looks up the console's name in that list and fills `0x30`, for each kind by itself: the same name, else the first one
+  the console's starts with. Sparks of Hope lists `en` for `en-US`.
 - `Core_SelectMainLanguageNode` and its two sisters (`language_select`) only write the number at `0x18`, and at `0x24` if one is forced. The module then loads the texts by itself, and
   `Core_GetIsLoadingLanguageNode` says so while it does.
