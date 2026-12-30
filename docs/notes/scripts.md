@@ -28,3 +28,12 @@ ending a wait early takes both times.
 waits of about 1 s between them. All of these are `Script:Delay` nodes of one runner, and the only ones that wait during `BootGameState`. The
 films do not decide when they end. A press of a button does nothing. With every wait at 0, `BootGameState` still goes on only when its own loading
 is done.
+
+## The cards about unlocked add-ons
+
+`moria/assets/avscripts/ui_avs_menu_bootsequence_mainmenu.mavscript` shows a card for each new "content banner" after the press at the title, from its label
+`DISPLAY DLC UNLOCK POPUP9a9b` on, and then goes on to the saved files. With none it goes there at once. The banners seen are in the profile's
+save (`SHK_Profile.SAVE`, `ProfileDataSaveCallbacks`, `myDiscoveredContentBanners`).
+
+The function at 0x2a62920 gives the menus their data. At `new_content_banners_count` it reads how many new banners there are, for the value
+`[AV][Internal] NewContentBanners`; the banners themselves are at +0x58 of the same object.
