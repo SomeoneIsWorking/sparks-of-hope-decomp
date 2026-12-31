@@ -19,7 +19,7 @@ and of still channels. The last frame repeats the first in a clip that loops. Bo
   0x1a9e368, those who follow at 0x2535a50. There is no margin between coming and going: the code has one of 0.01, which only movement backwards uses.
 - `Run` starts at about 6.5 for the leading hero and about 6.76 for Rabbid Peach following, `Sprint` at 8.0 leading.
 - `hero_speed_history_add` keeps the last four steps in a ring of 16 bytes each: at +4 + 16 * n the stick, the speed, 1.0 and a flag; at +0x44 the place of the next. When speed falls
-  three steps in a row the hero plays `Brake`.
+  three steps in a row the hero plays `Brake`. The history is wiped when the stick, or a follower's wished speed in its place, drops.
 - At 30 steps a second the speed changes evenly. At 60 that of a follower goes up and down by about 0.17 from step to step, though evenly over two. Going up a slope of
   14 to 17 degrees slows Rabbid Peach to her limit, and there `Walk` and `Run` take turns at every step. Going down she is faster than that.
 - The smoothing of the slope (`myLerpFactorForLerpedSlopeInAngles`) goes by time, not by step.
