@@ -141,3 +141,7 @@ ui_system_register = 0x02c33d74; // type:label the call of ui_root_register
 ui_root_register = 0x02c33de4; // type:func no arguments; registers the node type "UI:Root"
 node_type_create_node = 0x000ffdb0; // type:func x0 = the type's name, x1 = the node's data, x2 = 0; returns the node, null for a name nobody registered
 node_type_register = 0x001009a0; // type:func x0 = the type
+hero_speed_history_add = 0x025665c0; // type:func x0 = its limits, x1 = a sample, x2 = the history; see docs/notes/walking-on-slopes.md
+hero_lead_walk_choice = 0x01a9e368; // type:label mov v0.16b, v8.16b before the walk is chosen by speed: s8 = the speed, x19+0x80 = the history
+hero_lead_stop_choice = 0x01a9c25c; // type:label the same in another state of the leading hero
+hero_follow_walk_choice = 0x02535a50; // type:label the same for the heroes that follow: s8 is below 0 backwards, x19+0x78 = the history
